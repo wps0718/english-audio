@@ -7,6 +7,8 @@ on:
   push:
     paths:
       - "articles/**"
+      - "scripts/**"
+      - ".github/workflows/tts.yml"
   workflow_dispatch:
 
 # 允许工作流把生成结果提交回仓库

@@ -95,7 +95,14 @@ def collect() -> list[dict]:
         return []
     found: list[dict] = []
     for path in sorted(ARTICLES_DIR.rglob("*")):
-        if not path.is_file() or path.suffix.lower() not in {".txt", ".md"}:
+        if not path.is_file() or path.name.startswith("."):
+            continue
+        if path.suffix == "":
+            hint = path.relative_to(ARTICLES_DIR).as_posix()
+            print(f"  [warn] {hint} 没有扩展名，已按文章处理（建议命名为 .txt 更清晰）")
+        elif path.suffix.lower() not in {".txt", ".md"}:
+            hint = path.relative_to(ARTICLES_DIR).as_posix()
+            print(f"  [warn] 忽略 {hint}：不支持的扩展名 {path.suffix}")
             continue
         rel = path.relative_to(ARTICLES_DIR)
         parents = [safe_name(p) for p in rel.parent.parts]
