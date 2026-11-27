@@ -1,9 +1,20 @@
 {
-  "generated_at": "2026-11-27T14:26:31Z",
+  "generated_at": "2026-11-27T14:30:38Z",
   "voice": "en-US-AriaNeural",
   "rate": "-10%",
-  "total": 1,
+  "total": 2,
   "items": {
+    "demo/Day5": {
+      "group": "demo",
+      "title": "Day5",
+      "source": "articles/demo/Day5",
+      "hash": "f8e0c7625466d07deb98de9bd85762fe68df4407fe817ab84e2251cb1cf19cbb",
+      "chars": 847,
+      "size_kb": 356.9,
+      "path": "sound/article/demo/Day5.mp3",
+      "url": "https://wps0718.github.io/english-audio/sound/article/demo/Day5.mp3",
+      "updated": "2026-11-27T14:30:38Z"
+    },
     "demo/The Habit You Cannot See": {
       "group": "demo",
       "title": "The Habit You Cannot See",
@@ -13,7 +24,7 @@
       "size_kb": 563.1,
       "path": "sound/article/demo/The Habit You Cannot See.mp3",
       "url": "https://wps0718.github.io/english-audio/sound/article/demo/The%20Habit%20You%20Cannot%20See.mp3",
-      "updated": "2026-11-27T14:26:31Z"
+      "updated": "2026-11-27T14:30:38Z"
     }
   }
 }
