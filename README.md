@@ -19,7 +19,7 @@ https://files.typewords.cc//sound/article/nce2-1/A%20private%20conversation!.mp3
         ↓  约 40 秒
 生成  docs/sound/article/nce2-1/A private conversation!.mp3
         ↓  Pages 部署约 1 分钟
-得到  https://<用户名>.github.io/<仓库名>/sound/article/nce2-1/A%20private%20conversation!.mp3
+得到  https://wps0718.github.io/english-audio/sound/article/nce2-1/A%20private%20conversation!.mp3
 ```
 
 **地址只由「分组 + 标题」决定，与内容无关。** 改稿重新合成，地址不变，可以放心提前填进 App。
@@ -58,14 +58,14 @@ scripts/generate.py            合成脚本
    git init -b main
    git add .
    git commit -m "init"
-   git remote add origin https://github.com/<用户名>/english-audio.git
+   git remote add origin git@github.com:wps0718/english-audio.git
    git push -u origin main
    ```
 
 3. 仓库 → **Settings → Pages** → Source 选 `Deploy from a branch`，Branch 选 **main**、目录选 **/docs**，保存。
 4. **Actions** 标签页 → 若提示未启用则点启用 → 选 `Generate audio` → `Run workflow`。
 5. 等 Actions 变绿（约 1 分钟），访问
-   `https://<用户名>.github.io/english-audio/` 应能看到试听列表页。
+   `https://wps0718.github.io/english-audio/` 应能看到试听列表页。
 
 > 免费账户 Pages **只支持公开仓库**。音频是公开可访问的，涉及教材原文等版权内容时请自行判断。
 
@@ -94,7 +94,7 @@ scripts/generate.py            合成脚本
 ## 已知限制
 
 - **国内直连 github.io 可能不稳定**。备用 CDN 地址（同一文件，无需额外操作）：
-  `https://cdn.jsdelivr.net/gh/<用户名>/english-audio@main/docs/sound/article/<分组>/<标题>.mp3`
+  `https://cdn.jsdelivr.net/gh/wps0718/english-audio@main/docs/sound/article/<分组>/<标题>.mp3`
 - **Pages 软上限约 1 GB**、月流量 100 GB。每篇 3 分钟短文约 0.5–2 MB。删掉 `articles/` 里的源文件，脚本会自动移除对应音频，避免无限膨胀。
 - **cron 定时任务在仓库 60 天无提交后会被停用**；本方案用 `push` 触发，不受影响。
 - `edge-tts` 是社区逆向微软 Edge 朗读接口的项目，**免费、无需 Key**，稳定性依赖微软服务端。若某天集体失败，换 Azure 正式语音服务只需改 `scripts/generate.py` 里的 `synth()` 一处。
@@ -112,7 +112,7 @@ python -m venv .venv
 产物直接写到 `docs/sound/article/`，`manifest.json` 的 `url` 会退化为相对路径。想看完整地址，模拟 Actions 环境：
 
 ```bash
-GITHUB_REPOSITORY=你的用户名/english-audio .venv/Scripts/python scripts/generate.py
+GITHUB_REPOSITORY=wps0718/english-audio .venv/Scripts/python scripts/generate.py
 ```
 
 生成的内容自动包含空格、感叹号等特殊字符的正确编码，无需手动处理。
