@@ -1,0 +1,63 @@
+name: Generate audio
+
+# 触发方式：
+#   1. 往 articles/ 里提交或修改文章 -> 自动生成
+#   2. 在 Actions 页面手动点 Run workflow -> 全量检查一次
+on:
+  push:
+    paths:
+      - "articles/**"
+  workflow_dispatch:
+
+# 允许工作流把生成结果提交回仓库
+permissions:
+  contents: write
+
+concurrency:
+  group: tts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      TTS_VOICE: en-US-AriaNeural
+      TTS_RATE: "-10%"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install edge-tts
+        run: pip install --upgrade edge-tts
+
+      - name: Synthesize audio
+        id: tts
+        continue-on-error: true
+        run: python scripts/generate.py
+
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then
+            echo "没有新增或变更的音频，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: generate audio [skip ci]"
+          git push origin HEAD:${{ github.ref_name }}
+
+      - name: Fail if synthesis errored
+        if: steps.tts.outcome == 'failure'
+        run: |
+          echo "部分文章合成失败，详见上方日志"
+          exit 1
