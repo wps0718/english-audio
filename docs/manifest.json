@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-11-27T14:13:05Z",
+  "voice": "en-US-AriaNeural",
+  "rate": "-10%",
+  "total": 1,
+  "items": {
+    "demo/The Habit You Cannot See": {
+      "group": "demo",
+      "title": "The Habit You Cannot See",
+      "source": "articles/demo/The Habit You Cannot See.txt",
+      "hash": "16937f8702e133e449bdbb68505762d303b3d4c587bb608c40a523747746b60c",
+      "chars": 1336,
+      "size_kb": 563.1,
+      "path": "sound/article/demo/The Habit You Cannot See.mp3",
+      "url": "https://wps0718.github.io/english-audio/sound/article/demo/The%20Habit%20You%20Cannot%20See.mp3",
+      "updated": "2026-11-27T14:13:05Z"
+    }
+  }
+}

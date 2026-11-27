@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英文短文音频</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.6 -apple-system,system-ui,"Segoe UI",sans-serif;
+         margin: 0; padding: 24px 16px; max-width: 980px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  p.meta { margin: 0 0 20px; opacity: .55; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(128,128,128,.25); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; opacity: .55; }
+  td.g { white-space: nowrap; opacity: .7; font-size: 13px; }
+  td.t { font-weight: 500; }
+  audio { width: 240px; height: 32px; }
+  button { font-size: 12px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+            border: 1px solid rgba(128,128,128,.4); background: transparent; color: inherit; }
+  button:active { opacity: .6; }
+</style></head>
+<body>
+<h1>英文短文音频</h1>
+<p class="meta">共 1 条 · 更新于 2026-11-27 14:13 UTC</p>
+<table><thead><tr><th>分组</th><th>标题</th><th>试听</th><th>地址</th></tr></thead>
+<tbody>
+<tr><td class="g">demo</td><td class="t">The Habit You Cannot See</td><td><audio controls preload="none" src="https://wps0718.github.io/english-audio/sound/article/demo/The%20Habit%20You%20Cannot%20See.mp3"></audio></td><td><button data-url="https://wps0718.github.io/english-audio/sound/article/demo/The%20Habit%20You%20Cannot%20See.mp3">复制地址</button></td></tr>
+</tbody></table>
+<script>
+document.querySelectorAll('button[data-url]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(b.dataset.url).then(function () {
+      var old = b.textContent; b.textContent = '已复制';
+      setTimeout(function () { b.textContent = old; }, 1200);
+    });
+  });
+});
+</script>
+</body></html>
